@@ -9,6 +9,24 @@ import keyboard
 import os
 import sys
 
+
+DEFAULT_CONFIG = {
+    "idle_image": "images/image1.png",
+    "talking_image": "images/image2.png",
+    "audio_threshold": 0.02,
+    "hold_time": 0.15,
+    "emote_duration": 3,
+    "reload_hotkey": "ctrl+shift+r",
+    "emotes": {
+        "num 1": "images/image1.png",
+        "num 2": "images/image2.png",
+        "num 3": "images/image3.png",
+        "num 4": "images/image4.png",
+        "num 5": "images/image5.png",
+        "num 6": "images/image6.png"
+    }
+}
+
 # -------------------------
 # BASE PATH (EXE SAFE)
 # -------------------------
@@ -18,6 +36,31 @@ def fix_path(p):
     return os.path.join(BASE_DIR, p)
 
 # -------------------------
+# FIRST TIME SETUP
+# -------------------------
+def first_time_setup():
+    os.makedirs(fix_path("images"), exist_ok=True)
+
+    config_path = fix_path("config.json")
+
+    if not os.path.exists(config_path):
+        with open(config_path, "w") as f:
+            json.dump(DEFAULT_CONFIG, f, indent=4)
+        print("Created default config.json")
+
+    # ensure images exist as placeholders
+    for i in range(1, 7):
+        img_path = fix_path(f"images/image{i}.png")
+        if not os.path.exists(img_path):
+            pygame.init()
+            surf = pygame.Surface((400, 400))
+            surf.fill((50, 50, 50))
+            pygame.image.save(surf, img_path)
+            pygame.quit()
+
+    print("First-time setup complete")
+
+# -------------------------
 # CONFIG
 # -------------------------
 def load_config():
@@ -25,6 +68,7 @@ def load_config():
     with open(fix_path("config.json"), "r") as f:
         config = json.load(f)
 
+first_time_setup()
 load_config()
 
 # -------------------------
