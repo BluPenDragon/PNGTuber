@@ -1,0 +1,16 @@
+{
+    "idle_image": "images/image1.png",
+    "talking_image": "images/image2.png",
+    "reload_hotkey": "ctrl+shift+r",
+    "audio_threshold": 0.03,
+    "hold_time": 0.25,
+    "emote_duration": 3,
+    "emotes": {
+        "num 1": "images/image1.png",
+        "num 2": "images/image2.png",
+        "num 3": "images/image3.png",
+        "num 4": "images/image4.png",
+        "num 5": "images/image5.png",
+        "num 6": "images/image6.png"
+    }
+}
